@@ -1,0 +1,89 @@
+![](https://raw.githubusercontent.com/VigilantBag/VigilanceHP/master/assets/VHP-logo-acro.png)
+
+# Install
+
+### Install Proxmox:
+
+For x86-64, install the ISO on the baremetal machine.
+
+[Proxmox Downloads](https://www.proxmox.com/en/downloads)
+
+Then you should be able to access Proxmox at `https://the.ip.you.assigned:8006`
+
+1. The default login is:
+
+   - username: *root*
+   - password: *you set this during installation*
+2. In the Proxmox web server:
+
+   - ![Open the shell](https://raw.githubusercontent.com/VigilantBag/VigilanceHP/master/arm_based_installation/documentation/images/open_shell.png)
+3. Download the Ubuntu 22.04.2 server for AMD64 iso in Proxmox:
+
+   - ![Upload the iso](https://raw.githubusercontent.com/VigilantBag/VigilanceHP/master/arm_based_installation/documentation/images/upload_iso.png)
+   - [Ubuntu Server for AMD64](https://ubuntu.com/download/server)
+4. Create the VM:
+
+   - ![create the vm](https://raw.githubusercontent.com/VigilantBag/VigilanceHP/master/arm_based_installation/documentation/images/create_vm.png)
+   - Name the VM
+   - ![OS tab](https://raw.githubusercontent.com/VigilantBag/VigilanceHP/master/arm_based_installation/documentation/images/no_media.png)
+   - ![System tab](https://raw.githubusercontent.com/VigilantBag/VigilanceHP/master/arm_based_installation/documentation/images/bios.png)
+   - ![Disks tab](https://raw.githubusercontent.com/VigilantBag/VigilanceHP/master/arm_based_installation/documentation/images/disks.png)
+   - Allow at least 16Gb
+   - ![CPU Cores tab](https://raw.githubusercontent.com/VigilantBag/VigilanceHP/master/arm_based_installation/documentation/images/cpu.png)
+   - Add as many cores and CPUs as needed
+   - Give the VM 4 Gb of RAM
+   - Leave the network settings exactly how they are by default
+   - Confirm your choices
+   - ![Remove the disk](https://raw.githubusercontent.com/VigilantBag/VigilanceHP/master/arm_based_installation/documentation/images/remove_disk.png)
+   - ![Add new disk](https://raw.githubusercontent.com/VigilantBag/VigilanceHP/master/arm_based_installation/documentation/images/add_disk.png)
+   - ![CD/DVD disk properties](https://raw.githubusercontent.com/VigilantBag/VigilanceHP/master/arm_based_installation/documentation/images/disk_properties.png)
+   - Select the ISO for booting
+   - ![Change the boot order](https://raw.githubusercontent.com/VigilantBag/VigilanceHP/master/arm_based_installation/documentation/images/boot_order.png)
+   - ![Boot order properties](https://raw.githubusercontent.com/VigilantBag/VigilanceHP/master/arm_based_installation/documentation/images/correct_boot_order.png)
+   - ![Start the VM](https://raw.githubusercontent.com/VigilantBag/VigilanceHP/master/arm_based_installation/documentation/images/start.png)
+5. Ubuntu Server Installation Options:
+
+   - ![Open the console](https://raw.githubusercontent.com/VigilantBag/VigilanceHP/master/arm_based_installation/documentation/images/console.png)
+   - Language
+   - Keyboard Layout
+   - *Ubuntu Server*
+   - Auto Configured Network Connection
+   - No Proxy
+   - Default Storage Configuration Options
+   - Name
+   - Server Name
+   - Username & Password <-- *make sure the username is ***vhp*** or things will break later*
+   - Skip pro
+   - *Install openssh server*
+   - Choose the Docker snap
+6. After installing and reaching the "remove installation medium" message, change the boot order or remove the CD drive.![boot order](https://raw.githubusercontent.com/VigilantBag/VigilanceHP/master/arm_based_installation/documentation/images/change_boot_order3.png)
+
+### Install Dependencies:
+
+`git clone https://github.com/VigilantBag/VigilanceHP && cd VigilanceHP`
+
+`chmod +x *.sh`
+
+`./installdeps.sh`
+
+Reboot the system
+
+After restart, install Zeek:
+
+`./installzeek.sh`
+
+If you want to run Zeek/Tshark and Kibana on one machine, install the promiscuous mode option on the host machine:
+
+`./installzeek-promisc.sh`
+
+### OpenPLC Usage
+
+Web GUI available at [127.0.0.1:8080](127.0.0.1:8080)
+
+Default login: openplc:openplc
+
+Restart system or VMs to restart PLC
+
+### Scaling
+
+Refer to the [Proxmox guide](https://pve.proxmox.com/wiki/Cluster_Manager)
